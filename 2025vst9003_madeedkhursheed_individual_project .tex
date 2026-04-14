@@ -1,0 +1,129 @@
+\documentclass{report}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{xcolor}
+
+%\usepackage[
+%backend=biber,
+%style=numeric
+%]{biblatex}
+\usepackage{csquotes}
+
+
+
+\title{Title: CLL 798 Complexity Science in Chemical Industry: The Spread of an Epidemic (Individual Project)}
+\author{Submitted by: 2025VST9003, Madeed Khursheed}
+\date{Date of Submission: 10/04/2026}
+
+\begin{document}
+\maketitle
+
+
+
+\buildmargins % display margins
+\buildcover % create the front cover of the document
+
+
+\begin{abstract}
+The spread of infectious diseases is a complex process where simple interactions between individuals can lead to unpredictable large-scale outcomes. In this project, an epidemic model is developed using a two-dimensional grid in which individuals can be susceptible, infected, or recovered. The spread of infection depends on local interactions and random chance, introducing noise into the system. The study focuses on “avalanches,” which represent the total number of infections caused by a single initial case. Simulation results show that most outbreaks remain small, while a few grow into large epidemics, leading to an uneven distribution of avalanche sizes. It is also observed that increasing connectivity between individuals makes larger outbreaks more likely. Under certain conditions, the system behaves near a critical state, where small changes can produce very different outcomes. This demonstrates how simple rules and randomness can together produce complex and realistic patterns of epidemic spread.
+
+
+\end{abstract}
+
+
+\section*{1. Introduction (The spread of an Epidemic)}
+
+An epidemic refers to the rapid spread of an infectious disease within a defined population or geographical region. The dynamics of epidemic spread are governed by interactions between individuals where each individual can exist in different states such as susceptible, infected, or recovered. Transitions between these states occur through contact-based transmission and recovery processes, which are inherently stochastic in nature. These interactions take place within a structured environment, often represented as a spatial grid or network that captures the connectivity between individuals.
+
+Epidemic systems are well suited for analysis using complexity science because large-scale patterns of disease spread emerge from simple local interactions. Small changes in initial conditions or interaction patterns can lead to vastly different outcomes, ranging from minor outbreaks to widespread epidemics. This highlights key features of complex systems such as nonlinearity, emergence, and sensitivity to initial conditions.
+
+In this work, a computational model is developed to simulate epidemic spread on a two-dimensional grid. The study focuses on understanding how randomness (noise), connectivity, and cascading infection events (avalanches) influence the overall behavior of the system. In particular, the distribution of outbreak sizes and the conditions under which the system approaches a critical state are analyzed.
+
+
+ \section*{2. Complexity Science behind the spread of an epidemic}
+ 
+
+The spread of an epidemic is fundamentally driven by local interactions between individuals where infection occurs when susceptible individuals come into contact with infected ones. These interactions are inherently stochastic, as transmission does not occur with certainty, introducing randomness or “noise” into the system. As a result, even small variations in initial conditions or interaction patterns can lead to significantly different outcomes, ranging from minor localized outbreaks to large-scale epidemics.
+
+From the perspective of complexity science, epidemic spread exhibits key features such as nonlinearity, emergence and sensitivity to initial conditions. The relationship between the number of infected individuals and the rate of spread is nonlinear, meaning that small increases in infection can sometimes trigger disproportionately large outbreaks. This gives rise to emergent behavior, where large-scale patterns of infection arise from simple, local interaction rules without any central control.
+
+Connectivity between individuals plays a crucial role in shaping the dynamics of the system. In a spatial grid or network, each individual interacts only with a limited number of neighbors, and the structure of these connections determines how efficiently the disease can propagate. Higher connectivity increases the likelihood of transmission and can lead to rapid, system-wide spreading, while lower connectivity tends to confine outbreaks to smaller regions.
+
+Therefore, epidemic systems provide an ideal framework for applying complexity science and bottom-up modeling approaches, where macroscopic behavior is understood as the result of microscopic interactions.
+
+
+ 
+ 
+ \section*{3. Noise, Avalanche and Connectivity}
+ 
+In an epidemic system, randomness plays an important role in how the disease spreads. This randomness, or noise, comes from the fact that infection does not always occur when two individuals come into contact. Because of this, the spread of the disease becomes unpredictable, and similar initial conditions can lead to very different outcomes.
+
+An avalanche refers to the total spread of infection that starts from a small number of initially infected individuals. In some cases, the infection dies out quickly, while in others it can grow rapidly and affect a large portion of the population. This shows how small changes can sometimes lead to large effects in the system.
+
+Connectivity describes how individuals are linked to one another in the grid. Each individual interacts only with nearby neighbors, and the number of such connections determines how easily the infection can spread. Higher connectivity means more interactions, which increases the chances of larger outbreaks.
+
+Together, noise, avalanche behavior, and connectivity control how the epidemic evolves. Their combined effect determines whether the outbreak remains small or grows into a large-scale spread.
+
+\begin{figure} [h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{image.png}
+    \caption{Schematic of a 2D lattice model for epidemic dynamics illustrating health state transitions and local connectivity}
+    \label{fig:placeholder}
+\end{figure}
+
+
+
+
+ \section*{4. Computer simulation of the system}
+ The code for the simulation is mentioned in the following link: 
+ \linebreak
+ \textcolor{blue}{https://github.com/madeedkh/complexity-science-simulation/blob/main/complexity.py}
+
+ \linebreak
+
+ \begin{figure} [h]
+     \centering
+     \includegraphics[width=0.99\linewidth]{Figure_3.png}
+     \caption{Epidemic spread on a 2D grid showing clustering and spatial variation due to local interactions.}
+     \label{fig:placeholder}
+ \end{figure}
+ 
+ The simulation shows a two-dimensional grid where each cell represents an individual in the population. Different colors represent different states such as susceptible, infected, and recovered. At the beginning, only one individual is infected at the center of the grid.
+
+As the simulation runs, the infection spreads to nearby individuals through local interactions. This causes groups or clusters of infected individuals to form and grow over time. Gradually, some infected individuals recover, which changes the pattern on the grid.
+
+The final output shows a mixture of different states spread across the grid. The pattern is not uniform and appears irregular, showing that the spread depends on local interactions and randomness. This demonstrates how simple rules at the individual level can lead to complex overall behavior.
+
+
+\section*{5. Analyses of the frequency distribution of the avalanches and relation to connectivity}
+The frequency distribution of avalanches in an epidemic model describes how often outbreaks of different sizes occur when the system is repeatedly simulated with a single initial infected individual. An avalanche is defined as the total number of infections generated before the outbreak dies out. In general, this distribution is highly non-uniform: most avalanches are small because infections terminate quickly, while a small number become very large, corresponding to widespread epidemics. When analyzed statistically, especially on a log-log scale, the distribution can show a heavy-tailed or approximately power-law form near critical conditions, indicating the absence of a characteristic outbreak size. The structure of this distribution is strongly influenced by the network connectivity, which represents the average number of contacts per individual. At low connectivity, the distribution is narrow and dominated by small avalanches due to limited transmission pathways. As connectivity increases, the distribution broadens, allowing larger and more variable outbreaks. At high connectivity, the system shifts toward consistently large avalanches, reducing variability but increasing overall outbreak size. Therefore, connectivity acts as a key control parameter that shapes the avalanche frequency distribution and determines whether the epidemic dynamics remain localized, critical, or globally widespread.
+
+
+
+\section*{6. Self organized critical state of the system}
+In the context of epidemic spread, the system can exhibit a self-organized critical state where it naturally operates near a critical threshold without requiring fine-tuning of parameters. At this point, the dynamics lie on the boundary between two extremes: a subcritical regime in which infections quickly die out and a supercritical regime in which nearly the entire population becomes infected. In the critical state, small stochastic variations in infection transmission can lead to highly variable outcomes where some initial infections produce only minor, localized outbreaks while others trigger large-scale cascades or “avalanches” of infections. These avalanche sizes often show a heavy-tailed or power-law-like distribution, meaning there is no characteristic outbreak size and both small and very large epidemics can occur. This behavior emerges from the interaction between infection probability, recovery rate, and network connectivity, which together drive the system toward a balanced state of sustained variability. As a result, epidemic systems on contact networks can be interpreted as operating near self-organized criticality, explaining why real-world outbreaks are often unpredictable yet statistically structured.
+
+\section*{7. List of prompts used}
+The key prompts used include:
+\begin{enumerate}
+    \item Explain why epidemic spread is a complex system using concepts like noise, avalanche, and connectivity.
+    \item Explain self-organized criticality in epidemic systems.
+    \item Generate Python code for simulating epidemic spread on a network and collecting outbreak sizes.
+    \item Define avalanche in the context of epidemic spreading.
+    \item Generation of an image related to the epidemic spread.
+\end{enumerate}
+
+\pagebreak
+\section*{Conclusion}
+In this study, the spread of an epidemic was analyzed as a complex system using a simple grid-based simulation. The results show that local interactions, randomness, and connectivity together lead to unpredictable and varied outcomes. While most outbreaks remain small, some grow into large-scale epidemics, demonstrating avalanche-like behavior. The distribution of these outbreak sizes suggests the absence of a characteristic scale, especially under higher connectivity. Overall, the system exhibits key features of complex systems, including emergence and sensitivity to initial conditions, and can approach a critical state where small changes lead to large effects. This highlights the usefulness of complexity science in understanding and modeling real-world epidemic dynamics.
+
+
+
+
+
+
+
+
+\end{document}
+
